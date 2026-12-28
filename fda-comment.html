@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our FDA Comment: AI-Assisted Statistical Protocol Review | BlackCat Bio</title>
+  <meta name="description" content="BlackCat Bio's public comment to FDA on Docket FDA-2026-N-4390: a focused use case for AI in early-phase clinical trials, reviewing the statistics in Bayesian dose-escalation and dose-expansion protocols, with the human reviewer in charge." />
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Our FDA Comment: AI-Assisted Statistical Protocol Review" />
+  <meta property="og:description" content="A focused use case for AI in early-phase trials: reviewing the statistics in Bayesian dose-escalation and dose-expansion protocols, with the human reviewer in charge." />
+  <meta property="og:site_name" content="BlackCat Bio" />
+
+  <link rel="icon" type="image/png" href="blackcatlogo_no_bg.png">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BlackCat Bio" />
+  <meta property="og:title" content="Our FDA Comment: AI-Assisted Statistical Protocol Review | BlackCat Bio" />
+  <meta property="og:url" content="https://blackcatbio.ai/fda-comment.html" />
+  <meta property="og:image" content="https://blackcatbio.ai/og-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="BlackCat Bio logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Our FDA Comment: AI-Assisted Statistical Protocol Review | BlackCat Bio" />
+  <meta name="twitter:image" content="https://blackcatbio.ai/og-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface2: #eaf2f1;
+      --border: rgba(8, 21, 50, 0.1);
+      --accent: #0d9b96;
+      --accent-dim: rgba(13, 155, 150, 0.1);
+      --accent-glow: rgba(13, 155, 150, 0.2);
+      --purple: #450c9d;
+      --purple-dim: rgba(69, 12, 157, 0.08);
+      --light-blue: #d1e1e0;
+      --text: #081532;
+      --muted: #6c6c6c;
+      --ink: #33405a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #081532;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 3px;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #ffffff !important; }
+
+    .nav-cta.disabled,
+    .nav-cta.disabled:hover {
+      background: #c5c8ce;
+      color: #6b7280 !important;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, rgba(69,12,157,0.04) 0%, rgba(13,155,150,0.08) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .page-header-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+    .page-header-inner {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .back-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none; stroke-width: 2;
+    }
+    .back-link:hover { color: var(--purple); }
+    .page-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .page-header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .page-header .lede {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.7;
+    }
+
+    /* ── DOCKET CALLOUT (in header) ── */
+    .docket-callout {
+      margin-top: 2rem;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+    }
+    .docket-callout .dc-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+    .docket-callout .dc-k { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .docket-callout .dc-v { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+    .docket-callout .dc-divider { width: 1px; align-self: stretch; background: var(--border); }
+    .docket-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .docket-btn:hover { opacity: 0.85; }
+    .docket-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ── TAGSTRIP ── */
+    .tagstrip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 4rem;
+    }
+    .tagstrip-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+    }
+    .tagstrip span {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tagstrip span::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .tagstrip span:nth-child(2)::before { background: var(--purple); }
+    .tagstrip span:nth-child(3)::before { background: var(--light-blue); }
+
+    /* ── CONTENT SECTIONS ── */
+    .content-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4rem;
+    }
+
+    .article-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-section:last-child { border-bottom: none; }
+
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .article-section h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .article-section h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .article-section p {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      max-width: 70ch;
+    }
+    .article-section p strong { color: var(--text); font-weight: 500; }
+    .article-section p a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .article-section p a:hover { color: var(--purple); }
+
+    /* ── STEPS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .step::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .step:nth-child(2)::before { background: var(--purple); }
+    .step:nth-child(3)::before { background: var(--accent); }
+    .step .num {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .step:nth-child(2) .num { color: var(--purple); }
+    .step h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .step p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .step p + p { margin-top: 0.75rem; }
+
+    /* ── METHODOLOGY CARDS ── */
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 2rem 1.75rem;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -12px rgba(8, 21, 50, 0.15);
+    }
+    .card .ico {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface2);
+    }
+    .card .ico svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); fill: none; stroke-width: 1.7;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .card .meta {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* ── CHECKLIST ── */
+    .consider {
+      columns: 2;
+      column-gap: 3rem;
+      max-width: 100%;
+      margin-top: 1.5rem;
+    }
+    .consider li {
+      list-style: none;
+      break-inside: avoid;
+      padding: 0.75rem 0 0.75rem 2rem;
+      position: relative;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .consider li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 1rem;
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 0 var(--purple-dim);
+    }
+    .consider li strong { font-weight: 500; color: var(--text); }
+    .consider li span { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin-top: 0.2rem; }
+
+    /* ── METRICS ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      border-left: 4px solid var(--purple);
+    }
+    .metric .m-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple); font-weight: 600; }
+    .metric h4 { font-family: 'Lora', serif; font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 0.4rem 0 0.5rem; }
+    .metric p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; max-width: none; }
+
+    /* ── PULL CALLOUT ── */
+    .pull {
+      background: var(--text);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 2.75rem 3rem;
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pull::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(320px 260px at 88% 12%, rgba(13,155,150,0.35), transparent 60%),
+        linear-gradient(160deg, rgba(69,12,157,0.35), transparent 55%);
+      pointer-events: none;
+    }
+    .pull .section-tag { color: var(--accent); position: relative; z-index: 2; }
+    .pull p {
+      position: relative;
+      z-index: 2;
+      font-family: 'Lora', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: #ffffff;
+      max-width: 52ch;
+      margin: 0;
+    }
+
+    /* ── AUTHOR ── */
+    .author {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      margin-top: 0;
+      border-left: 4px solid var(--accent);
+    }
+    .author .a-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; }
+    .author-row { display: flex; align-items: center; gap: 1rem; }
+    .author-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .author h3 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .author .role { color: var(--muted); font-size: 0.85rem; margin-bottom: 0; }
+    .author p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; max-width: none; }
+    .author .disclosure {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── CLOSING CTA ── */
+    .closing-cta {
+      background: linear-gradient(135deg, rgba(69,12,157,0.06) 0%, rgba(13,155,150,0.08) 100%);
+      border: 1px solid rgba(69,12,157,0.12);
+      border-radius: 8px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      margin: 3rem 0;
+    }
+    .closing-cta h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .closing-cta p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: none;
+      margin: 0;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    /* ── REFERENCES ── */
+    .refs { columns: 2; column-gap: 3rem; margin-top: 1.5rem; }
+    .refs li { list-style: none; break-inside: avoid; margin-bottom: 1rem; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+    .refs li strong { color: var(--text); font-weight: 500; }
+    .refs li em { font-style: italic; }
+    .refs li a { color: var(--accent); text-decoration: none; }
+    .refs li a:hover { color: var(--purple); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .footer-logo-text {
+      font-family: 'Lora', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .grid3 { grid-template-columns: 1fr 1fr; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        height: 100vh;
+        width: 280px;
+        flex-direction: column;
+        background: var(--surface);
+        padding: 5rem 2rem 2rem;
+        gap: 1.5rem;
+        transform: translateX(100%);
+        transition: transform 0.3s;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+        z-index: 105;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .page-header { padding: 6rem 1.5rem 2.5rem; }
+      .docket-callout { width: 100%; }
+      .docket-callout .dc-divider { display: none; }
+      .tagstrip { padding: 1rem 1.5rem; }
+      .content-wrap { padding: 0 1.5rem; }
+      .steps { grid-template-columns: 1fr; }
+      .grid3 { grid-template-columns: 1fr; }
+      .consider { columns: 1; }
+      .refs { columns: 1; }
+      .pull { padding: 2rem 1.5rem; }
+      .closing-cta { grid-template-columns: 1fr; text-align: center; padding: 2rem 1.5rem; }
+      .closing-cta .btn-primary { justify-self: center; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="cat-mark.png" alt="" style="height: 42px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.3rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.72rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:3px;">Biostats from citation to submission</span>
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://blackcatstat.ai" class="nav-cta" target="_blank" rel="noopener">Try free</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <a href="blog.html" class="back-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Blog
+    </a>
+    <p class="page-eyebrow">BlackCat Bio · Regulatory Biostatistics · AI in Clinical Trials</p>
+    <h1>Our comment to the FDA on <em>AI-assisted statistical review</em></h1>
+    <p class="lede">The FDA asked how AI should be used to optimize early-phase clinical trials. We pointed
+      to a specific job worth doing well: the statistical review of Bayesian dose-escalation and
+      dose-expansion protocols, with the human reviewer in charge of every call.</p>
+
+    <div class="docket-callout">
+      <div class="dc-meta">
+        <span class="dc-k">Docket</span>
+        <span class="dc-v">FDA-2026-N-4390</span>
+      </div>
+      <div class="dc-divider"></div>
+      <div class="dc-meta">
+        <span class="dc-k">RFI</span>
+        <span class="dc-v">AI-Enabled Optimization of Early-Phase Trials Pilot</span>
+      </div>
+      <div class="dc-divider"></div>
+      <a class="docket-btn" href="https://www.regulations.gov/comment/FDA-2026-N-4390-0075" target="_blank" rel="noopener">
+        Read the full comment
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TAGSTRIP -->
+<div class="tagstrip">
+  <div class="tagstrip-inner">
+    <span>Bayesian Dose-Escalation</span>
+    <span>First-in-Human Designs</span>
+    <span>Dose-Expansion Cohorts</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- SUMMARY -->
+  <div class="article-section">
+    <div class="section-tag">In short</div>
+    <h2>A focused job for AI, with the reviewer in charge</h2>
+    <p>Adaptive dose-escalation designs like BOIN, mTPI, EWOC, and BLRM are now routine in oncology and
+      first-in-human submissions. Each one carries study-specific choices: boundary probabilities, priors,
+      simulation assumptions, and decision rules. Those choices are hard to verify quickly, and when they
+      are set wrong they can expose participants to unnecessary toxicity or produce results that answer
+      nothing.</p>
+    <p>So our comment proposes using AI for one task it handles well: reviewing the statistics in
+      <strong>early-phase protocols</strong> before a trial starts. The system produces a structured,
+      prioritized work product, and a human reviewer confirms, modifies, or dismisses each item on it.</p>
+  </div>
+
+  <!-- AUTHOR (compact) -->
+  <div class="article-section" style="padding: 2rem 0;">
+    <div class="author">
+      <div class="a-k">Submitted by</div>
+      <div class="author-row">
+        <img class="author-photo" src="images/barbara_headshot.jpg" alt="Barbara Elashoff">
+        <div>
+          <h3>Barbara Elashoff, MS</h3>
+          <p class="role">CEO &amp; Co-founder, BlackCat Bio · Former FDA statistical reviewer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING CTA -->
+  <div class="closing-cta">
+    <div>
+      <h2>Read the comment in full on Regulations.gov</h2>
+    </div>
+    <a class="btn-primary" href="https://www.regulations.gov/comment/FDA-2026-N-4390-0075" target="_blank" rel="noopener">View on Regulations.gov →</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="cat-mark.png" alt="" style="height: 34px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.05rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.62rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:2px;">Biostats from citation to submission</span>
+    </span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 BlackCat Bio, Inc.</div>
+</footer>
+
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>

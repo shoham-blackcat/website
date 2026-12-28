@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | BlackCat Bio</title>
+  <link rel="icon" type="image/png" href="blackcatlogo_no_bg.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BlackCat Bio" />
+  <meta property="og:title" content="Contact | BlackCat Bio" />
+  <meta property="og:url" content="https://blackcatbio.ai/contact.html" />
+  <meta property="og:image" content="https://blackcatbio.ai/og-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="BlackCat Bio logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Contact | BlackCat Bio" />
+  <meta name="twitter:image" content="https://blackcatbio.ai/og-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface2: #eaf2f1;
+      --border: rgba(8, 21, 50, 0.1);
+      --accent: #0d9b96;
+      --accent-dim: rgba(13, 155, 150, 0.1);
+      --purple: #450c9d;
+      --purple-dim: rgba(69, 12, 157, 0.08);
+      --text: #081532;
+      --muted: #6c6c6c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025; pointer-events: none; z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-logo-text { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 700; color: #081532; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--accent); color: #ffffff !important; padding: 0.5rem 1.25rem; border-radius: 3px; font-weight: 600 !important; letter-spacing: 0.04em !important; transition: opacity 0.2s !important; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .nav-cta.disabled,
+    .nav-cta.disabled:hover {
+      background: #c5c8ce;
+      color: #6b7280 !important;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      position: relative;
+      padding: 8rem 4rem 4.5rem;
+      background: linear-gradient(135deg, rgba(13,155,150,0.06) 0%, rgba(69,12,157,0.05) 100%);
+      border-bottom: 1px solid rgba(13,155,150,0.12);
+      overflow: hidden;
+    }
+    .page-header-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(13,155,150,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13,155,150,0.07) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .page-header-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+    .page-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .page-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; color: var(--text); margin-bottom: 0.85rem; }
+    .page-title em { font-style: italic; color: var(--accent); }
+    .page-subtitle { font-size: 1rem; color: var(--muted); max-width: 50ch; line-height: 1.7; }
+
+    /* MAIN GRID */
+    .contact-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 4rem 6rem;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LEFT — INFO */
+    .contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
+    .info-section-label {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.9rem; padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(13,155,150,0.2);
+    }
+    .info-body { font-size: 0.92rem; color: var(--muted); line-height: 1.8; }
+
+    .contact-method {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-method:hover { border-color: rgba(13,155,150,0.35); background: var(--surface2); }
+    .contact-method-icon {
+      width: 34px; height: 34px; border-radius: 5px;
+      background: var(--accent-dim);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-method-icon svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-method-icon.li-icon { background: var(--purple-dim); }
+    .contact-method-icon.li-icon svg { stroke: var(--purple); fill: var(--purple); }
+    .contact-method-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
+    .contact-method-value { font-size: 0.9rem; font-weight: 400; color: var(--text); }
+
+    .calendly-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent); color: #ffffff;
+      padding: 0.9rem 1.75rem;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .calendly-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .calendly-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* RIGHT — FORM */
+    .contact-form-wrap {}
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field-label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .field input, .field select, .field textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #b0b0b0; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13,155,150,0.12);
+    }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c6c6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .field textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+    .form-submit {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent); color: #ffffff;
+      border: none; border-radius: 4px;
+      padding: 0.9rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+    .form-submit svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .form-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.5; }
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 2rem;
+      background: var(--surface2);
+      border: 1px solid rgba(13,155,150,0.25);
+      border-radius: 6px;
+    }
+    .form-success.visible { display: flex; }
+    .form-success-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .form-success-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .form-success-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 400; color: var(--text); letter-spacing: -0.01em; }
+    .form-success-sub { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(13,155,150,0.15);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-logo-text { font-family: 'Lora', serif; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-contact { display: flex; align-items: center; gap: 1.25rem; }
+    .footer-contact-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .footer-contact-link:hover { color: var(--accent); }
+    .footer-contact-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .footer-divider-dot { color: var(--border); font-size: 1.2rem; line-height: 1; }
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── MOBILE HAMBURGER ── */
+    .nav-toggle {
+      display: none;
+      background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 110;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    @media (max-width: 1024px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 0; right: 0; width: 75vw; max-width: 320px; height: 100vh;
+        background: var(--surface); flex-direction: column; padding: 5rem 2rem 2rem; gap: 1.5rem;
+        border-left: 1px solid var(--border); box-shadow: -4px 0 24px rgba(8,21,50,0.1);
+        transform: translateX(100%); transition: transform 0.3s ease; z-index: 105;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 0.9rem; }
+      .nav-cta { text-align: center; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem 4rem; }
+      .page-header { padding: 7rem 1.5rem 3rem; }
+      footer {
+        flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem;
+      }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .footer-contact { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .calendly-btn { align-self: stretch; justify-content: center; }
+      .form-submit { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="cat-mark.png" alt="" style="height: 42px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.3rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.72rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:3px;">Biostats from citation to submission</span>
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://blackcatstat.ai" class="nav-cta" target="_blank" rel="noopener">Try free</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <p class="page-eyebrow">BlackCat Bio</p>
+    <h1 class="page-title">Let's work on <em>your trial.</em></h1>
+    <p class="page-subtitle">Whether you have a protocol that needs a QA pass, an SAP to build, or just want to see what our platform would surface — we're easy to reach.</p>
+  </div>
+</div>
+
+<div class="contact-wrap">
+
+  <!-- LEFT: INFO -->
+  <div class="contact-info">
+
+    <div>
+      <p class="info-section-label">Who we work with</p>
+      <p class="info-body">Sponsors, CROs, and biostatistics teams who need faster, more consistent document QA and SAP generation.</p>
+    </div>
+
+    <div>
+      <p class="info-section-label">Reach us directly</p>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <a href="mailto:help@blackcatbio.ai" class="contact-method">
+          <div class="contact-method-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <p class="contact-method-label">Email</p>
+            <p class="contact-method-value">help@blackcatbio.ai</p>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/company/blackcat-bio" target="_blank" rel="noopener" class="contact-method">
+          <div class="contact-method-icon li-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <p class="contact-method-label">LinkedIn</p>
+            <p class="contact-method-value">BlackCat Bio</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-form-wrap">
+    <p class="info-section-label" style="margin-bottom:1.5rem;">Send us a message</p>
+    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mrejaaro" method="POST">
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="fname">First name</label>
+          <input type="text" id="fname" name="first_name" placeholder="Jane" autocomplete="given-name" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="lname">Last name</label>
+          <input type="text" id="lname" name="last_name" placeholder="Smith" autocomplete="family-name" required />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="email">Work email</label>
+        <input type="email" id="email" name="email" placeholder="jane@sponsor.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label class="field-label" for="org">Organization</label>
+        <input type="text" id="org" name="organization" placeholder="Sponsor / CRO / Consulting firm" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="topic">What are you looking for?</label>
+        <select id="topic" name="topic">
+          <option value="" disabled selected>Select one</option>
+          <option value="protocol">Protocol development</option>
+          <option value="qa">Protocol or SAP QA / document review</option>
+          <option value="pilot">Try SAP generation platform for my trial</option>
+          <option value="sap">Write my SAP (whole or section)</option>
+          <option value="partnership">Partnership or CRO integration</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="message">Tell us about your program</label>
+        <textarea id="message" name="message" placeholder="Phase, indication, timeline, key challenges — anything that helps us understand your situation."></textarea>
+      </div>
+      <div>
+        <button type="submit" class="form-submit">
+          Send message
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <p class="form-note">We look forward to hearing about your project! Keep in mind we typically respond within one business day.</p>
+      </div>
+      <input type="hidden" name="_subject" value="New inquiry — BlackCat Bio" />
+      <input type="hidden" name="_replyto" value="" id="reply-to-field" />
+    </form>
+    <div class="form-success" id="form-success">
+      <div class="form-success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="form-success-title">Message sent — we'll be in touch.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="cat-mark.png" alt="" style="height: 34px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.05rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.62rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:2px;">Biostats from citation to submission</span>
+    </span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+  <div class="footer-contact">
+    <a href="mailto:barbara@blackcatbio.ai" class="footer-contact-link">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      barbara@blackcatbio.ai
+    </a>
+    <span class="footer-divider-dot">·</span>
+    <a href="https://www.linkedin.com/company/blackcat-bio" target="_blank" rel="noopener" class="footer-contact-link">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="footer-copy">&copy; 2026 BlackCat Bio, Inc.</div>
+</footer>
+
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  const form = document.getElementById('contact-form');
+  const success = document.getElementById('form-success');
+  const emailField = document.getElementById('email');
+  const replyTo = document.getElementById('reply-to-field');
+
+  emailField.addEventListener('input', () => { replyTo.value = emailField.value; });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    replyTo.value = emailField.value;
+    const data = new FormData(form);
+    try {
+      const res = await fetch('https://formspree.io/f/mrejaaro', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        success.classList.add('visible');
+      } else {
+        alert('Something went wrong — please email barbara@blackcatbio.ai directly.');
+      }
+    } catch {
+      alert('Something went wrong — please email barbara@blackcatbio.ai directly.');
+    }
+  });
+</script>
+</body>
+</html>

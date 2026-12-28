@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlackCat Bio — The Agentic Biostatistics Firm for Clinical Trials</title>
+  <meta name="description" content="BlackCat Bio combines evidence-grounded AI with former-FDA biostatistician oversight to deliver faster, more affordable, fully source-traced protocols, SAPs and regulatory strategy for drug, device and diagnostic sponsors." />
+  <link rel="icon" type="image/png" href="blackcatlogo_no_bg.png">
+
+  <!-- Open Graph / social link preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BlackCat Bio" />
+  <meta property="og:title" content="The Agentic Biostatistics Firm for Clinical Trials" />
+  <meta property="og:description" content="Evidence-grounded AI with former-FDA biostatistician oversight — faster, more affordable, fully source-traced protocols, SAPs and regulatory strategy." />
+  <meta property="og:url" content="https://blackcatbio.ai/" />
+  <!-- TODO(decision): export 1200x630 hero composite as og-image.png (see README §5 shot list). Using it here; create the asset before launch. -->
+  <meta property="og:image" content="https://blackcatbio.ai/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BlackCat Bio — the agentic biostatistics firm for clinical trials" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Agentic Biostatistics Firm for Clinical Trials" />
+  <meta name="twitter:description" content="Evidence-grounded AI with former-FDA biostatistician oversight — faster, more affordable, fully source-traced protocols, SAPs and regulatory strategy." />
+  <meta name="twitter:image" content="https://blackcatbio.ai/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface2: #eaf2f1;
+      --border: rgba(8, 21, 50, 0.1);
+      --accent: #0d9b96;
+      --accent-dim: rgba(13, 155, 150, 0.1);
+      --accent-glow: rgba(13, 155, 150, 0.2);
+      --purple: #450c9d;
+      --purple-dim: rgba(69, 12, 157, 0.08);
+      --lavender: #ece7fb;
+      --navy: #081532;
+      --text: #081532;
+      --muted: #2e333c;
+      --white: #081532;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+    .nav-tryfree { color: var(--text) !important; font-weight: 600 !important; }
+
+    /* ── BUTTONS ── */
+    .btn-primary, .btn-ghost {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); font-weight: 600; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-ghost { background: #ffffff; color: var(--text); border: 1.5px solid var(--navy); font-weight: 600; }
+    .btn-ghost:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); transform: translateY(-1px); }
+    .btn-on-dark { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+    .btn-on-dark:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: #fff; }
+
+    /* ── SECTION COMMONS ── */
+    section { position: relative; z-index: 1; }
+    .section-inner { max-width: 1320px; margin: 0 auto; padding: 0 3rem; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.1rem; font-weight: 600;
+    }
+    .section-tag::before { content:''; display:block; width:18px; height:1px; background: var(--accent); }
+    .section-tag.center { justify-content: center; }
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-weight: 400; line-height: 1.04; letter-spacing: -0.03em; color: var(--white);
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; color: var(--white);
+    }
+    h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── TODO placeholder flag ── */
+    .todo {
+      font-style: normal; font-weight: 600; font-size: 0.9em;
+      color: #86198f; background: rgba(192,38,211,0.08);
+      border: 1px dashed #c026d3; border-radius: 4px; padding: 0 0.35em;
+    }
+    .todo-note {
+      display: inline-block; font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #86198f; background: rgba(192,38,211,0.08);
+      border: 1px dashed #c026d3; border-radius: 3px; padding: 0.15rem 0.45rem; margin-top: 0.5rem;
+    }
+
+    /* ── shared screenshot frame ── */
+    .shot-frame {
+      border-radius: 12px; overflow: hidden; background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(8,21,50,0.12), 0 2px 6px rgba(8,21,50,0.06);
+    }
+    .shot-chrome {
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.75);
+    }
+    .shot-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #d0d5dd; display: block; }
+    .shot-chrome i:nth-child(1){ background:#ff5f57; }
+    .shot-chrome i:nth-child(2){ background:#febc2e; }
+    .shot-chrome i:nth-child(3){ background:#28c840; }
+    .shot-chrome span { margin-left:0.5rem; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); }
+    .shot-frame img { width: 100%; display: block; }
+    .shot-placeholder {
+      aspect-ratio: 16/10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem; text-align: center; padding: 2rem;
+      background: repeating-linear-gradient(45deg, #f6f8fa, #f6f8fa 12px, #eef1f4 12px, #eef1f4 24px);
+      color: var(--muted);
+    }
+    .shot-placeholder strong { font-family:'Lora',serif; color: var(--text); font-weight:600; }
+    .shot-cap {
+      margin-top: 0.6rem; font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #86198f; background: rgba(192,38,211,0.07); border: 1px dashed #c026d3;
+      border-radius: 3px; padding: 0.2rem 0.5rem; display: inline-block;
+    }
+
+    /* ── HERO (centered) ── */
+    .hero {
+      position: relative; padding: 9.5rem 0 5rem;
+      background:
+        radial-gradient(640px circle at 12% 14%, rgba(13,155,150,0.10), transparent 60%),
+        radial-gradient(760px circle at 92% 8%, rgba(69,12,157,0.09), transparent 60%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1320px; margin: 0 auto; padding: 0 3rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero h1 { max-width: 16em; }
+    .hero h1 em { font-style: normal; color: var(--purple); }
+    .hero-sub { margin: 1.5rem auto 0; font-size: 1.25rem; color: var(--muted); max-width: 70ch; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; justify-content: center; }
+    .hero .btn-primary, .hero .btn-ghost { border-radius: 999px; padding: 0.9rem 1.9rem; }
+
+    .hero-media { position: relative; width: 100%; max-width: 1080px; margin: 4rem auto 0; }
+
+    /* floating badges */
+    .hero-badge {
+      position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.65rem;
+      border-radius: 12px; padding: 0.85rem 1.1rem; box-shadow: 0 16px 38px rgba(8,21,50,0.2);
+    }
+    .hero-badge b { font-family:'Lora',serif; line-height:1.05; display:block; }
+    .hero-badge small { display:block; letter-spacing:0.01em; margin-top:2px; }
+    .hero-badge.navy { background: var(--navy); }
+    .hero-badge.navy b { color:#fff; font-size:1.1rem; }
+    .hero-badge.navy small { color: rgba(255,255,255,0.68); font-size:0.7rem; }
+    .hero-badge.light { background:#fff; border:1px solid var(--border); }
+    .hero-badge.light b { color: var(--text); font-size:0.95rem; }
+    .hero-badge.light small { color: var(--muted); font-size:0.68rem; }
+    .hero-badge .dot { width:32px; height:32px; border-radius:9px; background:var(--accent-dim); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .hero-badge .dot svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .hero-badge-right { top: 20%; right: -26px; }
+    .hero-badge-left { bottom: 12%; left: -26px; }
+
+    /* ── SAP EDITOR MOCK ── */
+    .sap-mock {
+      border-radius: 14px; overflow: hidden; background: #fff; text-align: left;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(8,21,50,0.18), 0 4px 12px rgba(8,21,50,0.06);
+    }
+    .sap-bar { display:flex; align-items:center; gap:0.45rem; padding:0.75rem 1rem; border-bottom:1px solid var(--border); background:#fbfbfc; }
+    .sap-bar i { width:9px; height:9px; border-radius:50%; background:#d0d5dd; display:block; }
+    .sap-bar i:nth-child(1){ background:#ff5f57; } .sap-bar i:nth-child(2){ background:#febc2e; } .sap-bar i:nth-child(3){ background:#28c840; }
+    .sap-crumb { margin-left:0.7rem; font-size:0.72rem; color:var(--muted); letter-spacing:0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .sap-body { display:grid; grid-template-columns: 220px 1fr; }
+    .sap-side { background:#f7f8fa; border-right:1px solid var(--border); padding:1.1rem 0.9rem; }
+    .sap-side-label { font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; color:#9aa3af; font-weight:600; padding:0 0.35rem; margin-bottom:0.65rem; }
+    .sap-sec { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.55rem 0.5rem; border-radius:7px; margin-bottom:0.2rem; }
+    .sap-sec-name { font-size:0.78rem; color:var(--text); line-height:1.2; }
+    .sap-sec.active { background:#fff; box-shadow:0 1px 4px rgba(8,21,50,0.08); border:1px solid rgba(69,12,157,0.18); }
+    .sap-sec.active .sap-sec-name { font-weight:600; color:var(--purple); }
+    .sap-pill { font-size:0.6rem; font-weight:600; letter-spacing:0.03em; padding:0.15rem 0.45rem; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+    .sap-pill.ok { color:#0f766e; background:rgba(13,155,150,0.14); }
+    .sap-pill.review { color:var(--purple); background:rgba(69,12,157,0.12); }
+    .sap-pill.ai { color:#6b7280; background:#eceef1; }
+    .sap-main { padding:1.5rem 1.6rem; }
+    .sap-h { font-family:'Lora',serif; font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:0.85rem; }
+    .sap-p { font-size:0.84rem; color:#394150; line-height:1.7; margin-bottom:1.1rem; }
+    .sap-cite { color:var(--accent); font-weight:700; font-size:0.72rem; vertical-align:super; }
+    .sap-sources { border:1px solid var(--border); border-radius:9px; padding:0.85rem 1rem; margin-bottom:1.1rem; background:#fcfcfd; }
+    .sap-sources-label { font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#9aa3af; font-weight:600; margin-bottom:0.5rem; }
+    .sap-src { font-size:0.75rem; color:#51596a; line-height:1.55; }
+    .sap-src b { color:var(--accent); font-weight:700; }
+    .sap-comment { display:flex; gap:0.7rem; background:rgba(69,12,157,0.06); border:1px solid rgba(69,12,157,0.14); border-radius:9px; padding:0.85rem 1rem; }
+    .sap-avatar { width:28px; height:28px; border-radius:50%; background:var(--purple); color:#fff; font-size:0.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .sap-comment-text { font-size:0.78rem; color:#394150; line-height:1.6; }
+    .sap-comment-text b { color:var(--purple); }
+
+    /* ── STAT BANNER ── */
+    .stat-banner {
+      background: #5a1fb5; padding: 2.75rem 4rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); position: relative; overflow: hidden;
+    }
+    .stat-banner::after {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(13,155,150,0.7), rgba(13,155,150,0.7), transparent);
+    }
+    .stat-banner-item {
+      position: relative; z-index: 1; padding: 0 2rem;
+      border-right: 1px solid rgba(255,255,255,0.14);
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .stat-banner-item:first-child { padding-left: 0; }
+    .stat-banner-item:last-child { border-right: none; }
+    .stat-banner-num {
+      font-family: 'Lora', serif; font-size: 2.6rem; font-weight: 700; color: #fff;
+      line-height: 1; letter-spacing: -0.03em;
+    }
+    .stat-banner-label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.92); line-height: 1.3; }
+    .stat-banner-item .todo { color:#fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); }
+    .stat-banner-item .todo-note { color:#fff; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+    /* ── DARK BAND ── */
+    .band-dark { background: var(--navy); padding: 5.5rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .band-dark::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background: radial-gradient(600px circle at 50% 0%, rgba(13,155,150,0.14), transparent 60%);
+    }
+    .band-dark .inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 1; }
+    .band-dark h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+    .band-dark p { max-width: 820px; margin-left: auto; margin-right: auto; }
+    .band-dark h2 { color: #fff; }
+    .band-dark p { margin-top: 1.25rem; color: rgba(255,255,255,0.72); font-size: 1.18rem; line-height: 1.7; }
+    .band-dark .actions { margin-top: 2.25rem; }
+    .band-dark .section-tag { color: #4fd1cb; }
+    .band-dark .section-tag::before { background: #4fd1cb; }
+
+    /* ── WHY (benefit cards) ── */
+    .why { padding: 6rem 0; background: var(--bg); }
+    .why-head { max-width: 860px; margin: 0 0 3rem; }
+    .why-head h2 { font-weight: 600; }
+    .why-intro { margin-top: 1.25rem; color: var(--muted); font-size: 1.18rem; line-height: 1.7; max-width: 72ch; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .why-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+    .why-card:hover { border-color: rgba(13,155,150,0.3); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(8,21,50,0.07); }
+    .why-num { font-family: 'Lora', serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+    .why-title { font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); letter-spacing: -0.01em; line-height: 1.25; }
+    .why-desc { font-size: 0.98rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── EMBEDDED FEATURE ROWS ── */
+    .embed { padding: 6rem 0; background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); scroll-margin-top: 5.5rem; }
+    .embed-head { text-align: center; max-width: 1100px; margin: 0 auto 4rem; }
+    .embed-head h2 { font-weight: 600; font-size: clamp(2.2rem, 4vw, 3.4rem); }
+    .embed-head p { margin-top: 1rem; color: var(--muted); font-size: 1.18rem; line-height: 1.7; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .frow + .frow { margin-top: 5rem; }
+    .frow.reverse .frow-media { order: -1; }
+    .frow-pain {
+      font-family: 'Lora', serif; font-style: italic; font-size: 1.15rem; line-height: 1.5;
+      color: var(--text); padding-left: 1rem; border-left: 3px solid var(--accent); margin-bottom: 1.25rem;
+    }
+    .frow.reverse .frow-pain { border-left-color: var(--purple); }
+    .frow-kicker { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem; }
+    .frow.reverse .frow-kicker { color: var(--purple); }
+    .frow-title { font-family: 'Lora', serif; font-size: 1.65rem; font-weight: 500; color: var(--white); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.85rem; }
+    .frow-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+    .frow-cta { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; transition: gap 0.2s; }
+    .frow-cta:hover { gap: 0.7rem; }
+    .frow.reverse .frow-cta { color: var(--purple); }
+
+    /* ── LEAD MAGNET ── */
+    .leadmagnet {
+      background: linear-gradient(135deg, rgba(13,155,150,0.08), rgba(69,12,157,0.1));
+      border-top: 1px solid rgba(13,155,150,0.18); border-bottom: 1px solid rgba(69,12,157,0.14);
+    }
+    .leadmagnet-inner { max-width: 1320px; margin: 0 auto; padding: 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+    .leadmagnet h3 { font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 500; color: var(--white); letter-spacing: -0.015em; }
+    .leadmagnet p { margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+
+    /* ── SECURITY ── */
+    .security { padding: 6rem 0; background: linear-gradient(135deg, rgba(69,12,157,0.05), rgba(13,155,150,0.07)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .security-head { text-align: center; max-width: 1100px; margin: 0 auto 3rem; }
+    .security-head h2 { font-weight: 600; font-size: clamp(2.2rem, 4vw, 3.4rem); }
+    .sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .sec-card { background: var(--surface); padding: 2.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .sec-ic { width: 38px; height: 38px; border-radius: 8px; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; }
+    .sec-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sec-title { font-size: 1.1rem; font-weight: 600; color: var(--white); }
+    .sec-desc { font-size: 0.98rem; color: var(--muted); line-height: 1.65; }
+    .sec-status { margin-top: auto; padding-top: 0.75rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+    /* ── TESTIMONIAL ── */
+    .quote-section { padding: 6rem 0; background: var(--lavender); }
+    .quote-inner { max-width: 860px; margin: 0 auto; padding: 0 4rem; text-align: center; }
+    .quote-mark { font-family: 'Lora', serif; font-size: 5rem; line-height: 0.5; color: var(--purple); opacity: 0.35; display: block; margin-bottom: 1.75rem; }
+    blockquote { font-family: 'Lora', serif; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 400; line-height: 1.6; color: var(--text); letter-spacing: -0.01em; margin-bottom: 2rem; }
+    .quote-name { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+    .quote-company { font-size: 0.72rem; color: var(--purple); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-top: 0.2rem; }
+
+    /* ── PRICING ── */
+    .pricing { padding: 6rem 0; }
+    .pricing-head { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+    .pricing-head p { margin-top: 1rem; color: var(--muted); font-size: 1.18rem; line-height: 1.7; }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
+    .plan { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .plan.purple { background: linear-gradient(135deg, rgba(69,12,157,0.14), rgba(13,155,150,0.12)), var(--surface); border-color: rgba(69,12,157,0.25); }
+    .plan.purple::before { content:''; position:absolute; top:0; left:0; bottom:0; width:3px; background: var(--purple); }
+    .plan-badge { position: absolute; top: 1.25rem; right: 1.25rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--purple); padding: 0.25rem 0.6rem; border-radius: 3px; }
+    .plan-eyebrow { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
+    .plan.purple .plan-eyebrow { color: var(--purple); }
+    .plan-name { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: -0.01em; }
+    .plan-tag { font-size: 0.98rem; color: var(--muted); line-height: 1.6; margin: 0.5rem 0 1.25rem; }
+    .plan-price { display: flex; align-items: baseline; gap: 0.4rem; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+    .plan-price .val { font-family: 'Lora', serif; font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; }
+    .plan-price .per { font-size: 0.8rem; color: var(--muted); }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.75rem; flex-grow: 1; }
+    .plan li { position: relative; padding-left: 1.4rem; font-size: 0.96rem; color: var(--text); line-height: 1.5; }
+    .plan li::before { content:''; position:absolute; left:0; top:0.5em; width:7px; height:7px; border-radius:50%; background: var(--accent); }
+    .plan.purple li::before { background: var(--purple); }
+    .plan-cta { display:inline-block; text-align:center; width:100%; padding:0.85rem 1.5rem; border-radius:4px; font-size:0.85rem; font-weight:600; letter-spacing:0.04em; text-decoration:none; border:1px solid var(--accent); background: var(--accent); color:#fff; transition: opacity 0.2s, transform 0.2s; }
+    .plan-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+    .plan.purple .plan-cta { background: var(--purple); border-color: var(--purple); }
+    .pricing-explore { text-align: center; margin-top: 2rem; font-size: 1.08rem; color: var(--muted); }
+    .pricing-explore a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .pricing-explore a:hover { text-decoration: underline; }
+
+    /* ── RESOURCES ── */
+    .resources { padding: 6rem 0; background: linear-gradient(135deg, rgba(69,12,157,0.03), rgba(13,155,150,0.06)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .resources-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .res-card { background: var(--navy); border-radius: 12px; padding: 2rem; text-decoration: none; display: flex; flex-direction: column; min-height: 240px; transition: transform 0.25s, box-shadow 0.25s; position: relative; overflow: hidden; }
+    .res-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(8,21,50,0.18); }
+    .res-type { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4fd1cb; font-weight: 600; margin-bottom: 1rem; }
+    .res-card.article .res-type { color: #b79aff; }
+    .res-title { font-family: 'Lora', serif; font-size: 1.35rem; font-weight: 500; color: #fff; line-height: 1.3; margin-bottom: 0.75rem; }
+    .res-desc { font-size: 0.95rem; color: rgba(255,255,255,0.64); line-height: 1.6; }
+    .res-arrow { margin-top: auto; padding-top: 1.25rem; font-size: 0.8rem; color: #4fd1cb; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; }
+    .res-card:hover .res-arrow { gap: 0.7rem; }
+
+    /* ── FINAL CTA ── */
+    .cta-banner {
+      background: var(--navy); padding: 6rem 4rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-banner::before { content:''; position:absolute; inset:0; pointer-events:none; background: radial-gradient(700px circle at 50% 120%, rgba(13,155,150,0.16), transparent 60%); }
+    .cta-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.28) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.55;
+    }
+    .cta-banner .inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-title { font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.2vw, 2.75rem); font-weight: 400; color: #fff; line-height: 1.2; letter-spacing: -0.02em; }
+    .cta-title em { font-style: italic; color: #4fd1cb; }
+    .cta-actions { margin-top: 2.25rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer { padding: 3rem 4rem 2.5rem; background: var(--bg); border-top: 1px solid var(--border); }
+    .footer-top { max-width: 1320px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-legal { max-width: 1320px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-legal p { font-size: 0.72rem; color: var(--muted); max-width: 70ch; line-height: 1.6; }
+    .footer-copy { font-size: 0.72rem; color: rgba(122,139,160,0.7); flex-shrink: 0; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+    /* ── MOBILE HAMBURGER ── */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 110; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: transform 0.3s, opacity 0.3s; }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 0; right: 0; width: 78vw; max-width: 320px; height: 100vh;
+        background: var(--surface); flex-direction: column; align-items: flex-start;
+        padding: 5rem 2rem 2rem; gap: 1.5rem; border-left: 1px solid var(--border);
+        box-shadow: -4px 0 24px rgba(8,21,50,0.1); transform: translateX(100%); transition: transform 0.3s ease; z-index: 105;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 0.9rem; }
+      .hero-badge-right { right: 0; }
+      .hero-badge-left { left: 0; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .sec-grid { grid-template-columns: 1fr; }
+      .res-grid { grid-template-columns: 1fr; }
+      .stat-banner { grid-template-columns: 1fr 1fr; gap: 1px; background-color: var(--purple); }
+      .stat-banner-item { padding: 1.5rem; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .stat-banner-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.12); }
+      .stat-banner-item:nth-last-child(-n+2) { border-bottom: none; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 7rem 0 3rem; }
+      .hero-inner { padding: 0 1.5rem; }
+      .section-inner { padding: 0 1.5rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn-primary, .hero-actions .btn-ghost { width: 100%; text-align: center; }
+      .band-dark, .cta-banner { padding: 4rem 1.5rem; }
+      .why, .embed, .security, .pricing, .resources { padding: 4rem 0; }
+      .why-grid { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+      /* Option 2 (Fractional) first on mobile */
+      .plan-grid .plan.purple { order: -1; }
+      /* feature rows → single column, image BELOW text */
+      .frow, .frow.reverse { grid-template-columns: 1fr; gap: 1.75rem; }
+      .frow .frow-media, .frow.reverse .frow-media { order: 2; }
+      .leadmagnet-inner { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; text-align: center; }
+      .leadmagnet .btn-primary { width: 100%; text-align: center; }
+      .res-grid { grid-template-columns: 1fr; }
+      .quote-inner { padding: 0 1.5rem; }
+      .stat-banner { grid-template-columns: 1fr; }
+      .stat-banner-item { border-right: none !important; }
+      .stat-banner-item:nth-last-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .stat-banner-item:last-child { border-bottom: none; }
+      footer { padding: 2.5rem 1.5rem; }
+    }
+    @media (max-width: 680px) {
+      .sap-body { grid-template-columns: 1fr; }
+      .sap-side { border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.3rem; }
+      .sap-side-label { width: 100%; }
+      .sap-sec { margin-bottom: 0; }
+      .hero-badge { position: static; margin: 0.6rem auto 0; box-shadow: 0 8px 20px rgba(8,21,50,0.14); width: fit-content; }
+      .hero-media { display: flex; flex-direction: column; }
+      .sap-mock { order: -1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="cat-mark.png" alt="BlackCat Bio" style="height: 42px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.3rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.72rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:3px;">Biostats from citation to submission</span>
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="https://blackcatstat.ai" class="nav-tryfree" target="_blank" rel="noopener">Try free</a></li>
+    <li><a href="contact.html" class="nav-cta">Partner with Us</a></li>
+  </ul>
+</nav>
+
+<!-- 4.1 HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <h1 class="reveal">The Agentic Biostatistics Firm <br>for <em>Clinical Trials</em></h1>
+    <p class="hero-sub reveal">BlackCat Bio combines evidence-grounded AI with former-FDA biostatistician oversight to deliver faster, more affordable, fully source-traced protocols, SAPs and regulatory strategy for drug, device and diagnostic sponsors.</p>
+    <div class="hero-actions reveal">
+      <a href="contact.html" class="btn-primary">Partner with Us</a>
+      <a href="https://blackcatstat.ai" class="btn-ghost" target="_blank" rel="noopener">Try the Precedent Database free</a>
+    </div>
+
+    <div class="hero-media reveal">
+      <div class="hero-badge navy hero-badge-right">
+        <span><b>7 days</b><small>Complete Phase III SAP to FDA</small></span>
+      </div>
+      <div class="hero-badge light hero-badge-left">
+        <span class="dot"><svg viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M10.5 6.5l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M13.5 17.5l-1 1a4 4 0 0 1-6-6l1-1"/></svg></span>
+        <span><b>100% source-traced</b><small>Every claim links to its FDA source</small></span>
+      </div>
+
+      <!-- Hand-built, scrubbed SAP editor mock (fake sponsor / no real client data) -->
+      <div class="sap-mock" role="img" aria-label="BlackCat Bio SAP editor: a section list with approval statuses, the primary-analysis text with cited FDA sources, and an inline former-FDA statistician comment.">
+        <div class="sap-bar">
+          <i></i><i></i><i></i>
+          <span class="sap-crumb">blackcatstat.ai / Programs / [Sponsor] Phase III / Statistical Analysis Plan</span>
+        </div>
+        <div class="sap-body">
+          <aside class="sap-side">
+            <div class="sap-side-label">SAP Sections</div>
+            <div class="sap-sec"><span class="sap-sec-name">1. Objectives &amp; estimands</span><span class="sap-pill ok">Approved</span></div>
+            <div class="sap-sec"><span class="sap-sec-name">2. Sample size &amp; power</span><span class="sap-pill ok">Approved</span></div>
+            <div class="sap-sec active"><span class="sap-sec-name">3. Primary analysis</span><span class="sap-pill review">In review</span></div>
+            <div class="sap-sec"><span class="sap-sec-name">4. Multiplicity control</span><span class="sap-pill ai">AI drafted</span></div>
+            <div class="sap-sec"><span class="sap-sec-name">5. Missing data &amp; sensitivity</span><span class="sap-pill ai">AI drafted</span></div>
+            <div class="sap-sec"><span class="sap-sec-name">6. Interim analysis</span><span class="sap-pill ai">AI drafted</span></div>
+          </aside>
+          <div class="sap-main">
+            <div class="sap-h">3. Primary analysis</div>
+            <p class="sap-p">The primary estimand will be analysed using a mixed model for repeated measures, with treatment, visit, and treatment-by-visit interaction as fixed effects<span class="sap-cite">[1]</span>. Intercurrent events will be handled with a treatment-policy strategy consistent with ICH E9(R1)<span class="sap-cite">[2]</span>.</p>
+            <div class="sap-sources">
+              <div class="sap-sources-label">Sources</div>
+              <div class="sap-src"><b>[1]</b> FDA statistical review — comparable Phase III program</div>
+              <div class="sap-src"><b>[2]</b> ICH E9(R1) Addendum on Estimands and Sensitivity Analysis</div>
+            </div>
+            <div class="sap-comment">
+              <span class="sap-avatar">BE</span>
+              <span class="sap-comment-text"><b>Statistician comment:</b> Add a hypothetical-strategy supplementary estimand for rescue medication — the division asked for this in comparable reviews.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.2 STATS BAR -->
+<div class="stat-banner">
+  <div class="stat-banner-item">
+    <div class="stat-banner-num">500,000+</div>
+    <div class="stat-banner-label">FDA documents indexed</div>
+  </div>
+  <div class="stat-banner-item">
+    <div class="stat-banner-num">&gt;1,000</div>
+    <div class="stat-banner-label">SAP templates</div>
+  </div>
+  <div class="stat-banner-item">
+    <div class="stat-banner-num">30 years</div>
+    <div class="stat-banner-label">Combined regulatory experience</div>
+  </div>
+  <div class="stat-banner-item">
+    <div class="stat-banner-num"><span class="todo">TBD</span></div>
+    <div class="stat-banner-label">Countable stat — SAPs delivered / programs supported / median turnaround (days)</div>
+    <span class="todo-note">TODO(decision) §4.2 — pick one countable stat</span>
+  </div>
+</div>
+
+<!-- 4.3 BIG CROs DARK BAND -->
+<section class="band-dark">
+  <div class="inner reveal">
+    <h2>Big CROs Weren't Built for Emerging Biotech</h2>
+    <p>Legacy CROs run on billable hours, long queues, and one-size-fits-all process. Emerging sponsors need senior statistical judgment, fast turnarounds, and transparent pricing. BlackCat Bio is built from the ground up for how modern biotech actually works.</p>
+    <div class="actions"><a href="contact.html" class="btn-primary">Partner with Us</a></div>
+  </div>
+</section>
+
+<!-- 4.4 WHY BLACKCAT -->
+<section class="why">
+  <div class="section-inner">
+    <div class="why-head reveal">
+      <h2>Agentic Intelligence Meets Expert Statistical Judgment</h2>
+      <p class="why-intro">Our AI agents handle the execution — searching FDA precedent, drafting sections, running power calculations and checking every requirement. Your dedicated biostatistician brings judgment, regulatory context and strategic oversight to every decision. Together, you get submission-ready work faster, with the confidence of former-FDA review.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Speed Without Compromise</div>
+        <div class="why-desc">Days, not weeks. Every deliverable reviewed by a credentialed statistician who knows your indication, phase and division.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Your Dedicated Former-FDA Biostatistician</div>
+        <div class="why-desc">Someone who has sat on the other side of the table reviews your work — ensuring it holds up at submission, not just on paper.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">No Billable Hours. Ever.</div>
+        <div class="why-desc">Know your biostatistics costs upfront. Fixed fees per deliverable or a predictable monthly plan — no hourly drift, no surprise change orders.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">Context That Compounds</div>
+        <div class="why-desc">Your protocol, SAP and FDA correspondence carry forward — from pre-IND to end-of-Phase 2 to submission, nothing is re-explained.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 EMBEDDED ACROSS YOUR DEVELOPMENT PROGRAM -->
+<section class="embed" id="features">
+  <div class="section-inner">
+    <div class="embed-head reveal">
+      <h2>Embedded Across Your Development Program</h2>
+      <p>From first protocol draft to submission, your AI system and statistician work the whole program with you.</p>
+    </div>
+
+    <!-- Row 1 -->
+    <div class="frow reveal">
+      <div class="frow-body">
+        <div class="frow-kicker">Protocol &amp; SAP</div>
+        <div class="frow-pain">A single misaligned endpoint can trigger a Complete Response Letter and cost you a year.</div>
+        <div class="frow-title">AI-Powered Protocol &amp; SAP Creation and Review</div>
+        <div class="frow-desc">Every protocol and SAP is drafted and stress-tested against FDA guidance, Complete Response Letters, and statistical reviews — with each decision traced back to the source document it came from.</div>
+        <a href="contact.html" class="frow-cta">Partner with Us →</a>
+      </div>
+      <div class="frow-media">
+        <div class="shot-frame">
+          <div class="shot-chrome"><i></i><i></i><i></i><span>Protocol Review</span></div>
+          <img src="protocol-eval.png" alt="Protocol review panel listing findings tagged by severity, each linked to its FDA source" />
+        </div>
+        <div style="text-align:center;"><span class="shot-cap">Stand-in — replace with protocol-review-findings.webp</span></div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="frow reverse reveal">
+      <div class="frow-body">
+        <div class="frow-kicker">Statistician Review</div>
+        <div class="frow-pain">Under-powered trials fail quietly — sponsors discover the problem after the data is locked.</div>
+        <div class="frow-title">Biostatistician Review &amp; Collaboration</div>
+        <div class="frow-desc">A former-FDA biostatistician reviews every output inline. Comment, reply, and accept changes the same way you'd work with an in-house statistician — with full visibility into every call.</div>
+        <a href="case-studies.html" class="frow-cta">See a sample review →</a>
+      </div>
+      <div class="frow-media">
+        <div class="shot-frame">
+          <div class="shot-chrome"><i></i><i></i><i></i><span>SAP Review</span></div>
+          <img src="sap-agent-feedback.png" alt="SAP with an inline statistician review comment and accept or reply controls" />
+        </div>
+        <div style="text-align:center;"><span class="shot-cap">Stand-in — replace with sap-statistician-comment.webp</span></div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="frow reveal">
+      <div class="frow-body">
+        <div class="frow-kicker">Support</div>
+        <div class="frow-title">Unlimited Biostatistics Support</div>
+        <div class="frow-desc">No billable hours and no meter running. Reach your statistician by Slack, email, or inside the platform whenever a question comes up — answers come back fast, in plain language.</div>
+        <a href="contact.html" class="frow-cta">How support works →</a>
+      </div>
+      <div class="frow-media">
+        <div class="shot-frame">
+          <div class="shot-chrome"><i></i><i></i><i></i><span>Support Thread</span></div>
+          <div class="shot-placeholder">
+            <strong>Slack / email support thread</strong>
+            <span>Statistician reply in a demo program thread</span>
+          </div>
+        </div>
+        <div style="text-align:center;"><span class="shot-cap">Needs screenshot — support-thread.webp (no real client data)</span></div>
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="frow reverse reveal">
+      <div class="frow-body">
+        <div class="frow-kicker">Precedent</div>
+        <div class="frow-title">One Precedent Hub for Every Regulatory Decision</div>
+        <div class="frow-desc">Search FDA precedent for your indication, phase, and design in one place — every result tagged with whether it <em>supports</em> or <em>challenges</em> your approach, and linked straight to the source.</div>
+        <a href="https://blackcatstat.ai" class="frow-cta" target="_blank" rel="noopener">Try it free →</a>
+      </div>
+      <div class="frow-media">
+        <div class="shot-frame">
+          <div class="shot-chrome"><i></i><i></i><i></i><span>Precedent Search</span></div>
+          <img src="precedent-preview-lesswide.png" alt="Precedent search results tagged Supports or Challenges, each linked to an FDA source" />
+        </div>
+        <div style="text-align:center;"><span class="shot-cap">Stand-in — replace with precedent-search.webp</span></div>
+      </div>
+    </div>
+
+    <!-- Row 5 (added) -->
+    <div class="frow reveal">
+      <div class="frow-body">
+        <div class="frow-kicker">Power &amp; Sample Size</div>
+        <div class="frow-title">Power Calculations from Precedent</div>
+        <div class="frow-desc">Run sample-size and power calculations grounded in the actual effect sizes and variability reported in comparable trials — a documented starting point, not a guess.</div>
+        <a href="https://blackcatstat.ai" class="frow-cta" target="_blank" rel="noopener">Explore precedent →</a>
+      </div>
+      <div class="frow-media">
+        <div class="shot-frame">
+          <div class="shot-chrome"><i></i><i></i><i></i><span>Power Calculation</span></div>
+          <img src="power-calc-85.png" alt="Power calculation grounded in effect sizes from comparable trials" />
+        </div>
+        <div style="text-align:center;"><span class="shot-cap">Stand-in — replace with power-calc-precedent.webp</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.7 SECURITY -->
+<section class="security" id="security">
+  <div class="section-inner">
+    <div class="security-head reveal">
+      <h2>Enterprise-Grade Security Built for Clinical Data</h2>
+    </div>
+    <div class="sec-grid reveal">
+      <div class="sec-card">
+        <span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <div class="sec-title">SOC 2 Program</div>
+        <div class="sec-desc">A formal security program covering access control, encryption, logging, and vendor review, built to SOC 2 Trust Services Criteria.</div>
+        <div class="sec-status"><span class="todo">SOC 2 status — TBD</span></div>
+        <span class="todo-note">TODO(decision) §4.7 — set accurate status; do NOT claim "certified/compliant" without an audit report</span>
+      </div>
+      <div class="sec-card">
+        <span class="sec-ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <div class="sec-title">AI-Data Isolation</div>
+        <div class="sec-desc">Your protocols, data, and program details are never used to train shared models. Tenants are fully isolated with access controls and audit logging.</div>
+      </div>
+      <div class="sec-card">
+        <span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <div class="sec-title">Source-Locked Outputs</div>
+        <div class="sec-desc">Every claim in a generated document is linked to its regulatory or documentary source. Reviewers see exactly where each statement comes from — no guesswork, no hallucinations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.8 TESTIMONIAL (single quote → no carousel arrows) -->
+<section class="quote-section">
+  <div class="quote-inner reveal">
+    <div class="section-tag center" style="color:var(--purple);">Partners</div>
+    <span class="quote-mark">"</span>
+    <blockquote>BlackCat Bio's AI tool is a game-changer for our network of consulting statisticians. By ingesting complex study protocols, FDA interactions, and more, it allows our biostatisticians to move straight to the high-level strategic refinement that matters most. We don't just save dozens of hours — we ensure a higher baseline of consistency and quality across every project.</blockquote>
+    <div class="quote-name">Robert Rachford</div>
+    <div class="quote-company">CEO, Better Biostatistics — platform partner</div>
+    <span class="todo-note" style="margin-top:1rem;">TODO(decision) §4.8 — confirm this partner quote stays, or swap for a sponsor testimonial</span>
+  </div>
+</section>
+
+<!-- 4.9 PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="pricing-head reveal">
+      <h2>Two Ways to Bring Us Your Trial</h2>
+      <p>Hand us a defined deliverable at a fixed price, or embed a fractional Head of Biometrics across your program.</p>
+    </div>
+    <div class="plan-grid reveal">
+      <!-- Option 1 -->
+      <div class="plan">
+        <div class="plan-eyebrow">Option 1</div>
+        <div class="plan-name">Quoted Upfront</div>
+        <div class="plan-tag">Fixed-price, submission-ready deliverables scoped to your program. Know the cost before you start.</div>
+        <div class="plan-price"><span class="val">Fixed quote</span><span class="per">per deliverable</span></div>
+        <ul>
+          <li>Protocol &amp; SAP creation or review</li>
+          <li>Power &amp; sample-size analyses grounded in precedent</li>
+          <li>Regulatory strategy and statistical write-ups</li>
+          <li>Former-FDA biostatistician sign-off on every deliverable</li>
+          <li>Fully source-traced outputs</li>
+        </ul>
+        <a href="contact.html" class="plan-cta">Get a quote</a>
+      </div>
+      <!-- Option 2 (first on mobile) -->
+      <div class="plan purple">
+        <!-- "Most popular" badge intentionally omitted — keep only if verified true (README §4.9) -->
+        <div class="plan-eyebrow">Option 2</div>
+        <div class="plan-name">Fractional Head of Biometrics</div>
+        <div class="plan-tag">An embedded, former-FDA statistical lead across your whole program for a flat monthly fee.</div>
+        <div class="plan-price"><span class="val"><span class="todo">$PRICE / mo</span></span></div>
+        <span class="todo-note" style="margin:-0.75rem 0 1rem;">TODO(decision) §4.9 — real monthly number, or switch to "Custom monthly plan"</span>
+        <ul>
+          <li>Dedicated former-FDA biostatistician across your program</li>
+          <li>Response within one business day <span class="todo">verify</span></li>
+          <li>Pre-IND, EOP2, pre-NDA/BLA meeting support <span class="todo">verify</span></li>
+          <li>Unlimited support via Slack, email &amp; platform <span class="todo">verify</span></li>
+          <li>Protocols, SAPs, power analyses &amp; regulatory strategy</li>
+        </ul>
+        <a href="contact.html" class="plan-cta">Partner with Us</a>
+      </div>
+    </div>
+    <p class="pricing-explore reveal">Just want to explore precedent yourself? <a href="https://blackcatstat.ai" target="_blank" rel="noopener">Start with the free Precedent Database trial →</a></p>
+  </div>
+</section>
+
+<!-- 4.10 FEATURED RESOURCES -->
+<section class="resources">
+  <div class="section-inner">
+    <div class="resources-head reveal">
+      <div>
+        <h2>Proof, in Practice</h2>
+      </div>
+      <a href="case-studies.html" class="btn-ghost">All case studies</a>
+    </div>
+    <div class="res-grid reveal">
+      <a href="case-study-ph3.html" class="res-card">
+        <div class="res-type">Case study · Phase III</div>
+        <div class="res-title">A complete Phase III SAP delivered to FDA in seven days</div>
+        <div class="res-desc">A novel pulmonary trial with no methodological precedent and cascading protocol revisions — a submission-ready SAP delivered to FDA under continuous fire.</div>
+        <span class="res-arrow">Read case study →</span>
+      </a>
+      <a href="statistician-integrity.html" class="res-card article">
+        <div class="res-type">Article · Research integrity</div>
+        <div class="res-title">The last line of defense</div>
+        <div class="res-desc">Why the statistician is often the last line of defense between commercial pressure and the integrity of the data.</div>
+        <span class="res-arrow">Read article →</span>
+      </a>
+      <a href="e9r1-estimands.html" class="res-card article">
+        <div class="res-type">Article · ICH E9(R1)</div>
+        <div class="res-title">A plain-language rewrite of ICH E9(R1)</div>
+        <div class="res-desc">Estimands, intercurrent events, and the five strategies for handling them — in everyday language, with worked examples.</div>
+        <span class="res-arrow">Read article →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4.11 FINAL CTA -->
+<div class="cta-banner">
+  <div class="cta-grid"></div>
+  <div class="inner reveal">
+    <div class="cta-title">We're reinventing biostatistics around sponsors. <em>See what BlackCat can do.</em></div>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn-primary">Partner with Us</a>
+      <a href="https://blackcatstat.ai" class="btn-ghost btn-on-dark" target="_blank" rel="noopener">Try free</a>
+    </div>
+  </div>
+</div>
+
+<!-- 4.12 FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      <img src="cat-mark.png" alt="BlackCat Bio" style="height: 32px; width: auto;">
+      <span style="display:flex; flex-direction:column; line-height:1.02;">
+        <span style="font-family:'Lora',serif; font-weight:700; font-size:1.05rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+        <span style="font-family:'Lora',serif; font-weight:500; font-size:0.62rem; color:#6c6c6c; margin-top:2px;">Biostats from citation to submission</span>
+      </span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html#features">Platform</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="blog.html">Articles</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="https://www.linkedin.com/company/blackcat-bio" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+  <div class="footer-legal">
+    <div class="footer-copy">© 2026 BlackCat Bio, Inc.</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

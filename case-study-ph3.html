@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Phase 3 SAP Under Fire | BlackCat Bio</title>
+  <link rel="icon" type="image/png" href="blackcatlogo_no_bg.png">
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BlackCat Bio" />
+  <meta property="og:title" content="Case Study: Phase 3 SAP Under Fire | BlackCat Bio" />
+  <meta property="og:url" content="https://blackcatbio.ai/case-study-ph3.html" />
+  <meta property="og:image" content="https://blackcatbio.ai/og-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="BlackCat Bio logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Case Study: Phase 3 SAP Under Fire | BlackCat Bio" />
+  <meta name="twitter:image" content="https://blackcatbio.ai/og-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface2: #eaf2f1;
+      --border: rgba(8, 21, 50, 0.1);
+      --accent: #0d9b96;
+      --accent-dim: rgba(13, 155, 150, 0.1);
+      --accent-glow: rgba(13, 155, 150, 0.2);
+      --purple: #450c9d;
+      --purple-dim: rgba(69, 12, 157, 0.08);
+      --text: #081532;
+      --muted: #6c6c6c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-logo-text { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 700; color: #081532; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--accent); color: #ffffff !important; padding: 0.5rem 1.25rem; border-radius: 3px; font-weight: 600 !important; letter-spacing: 0.04em !important; transition: opacity 0.2s !important; }
+    .nav-cta:hover { opacity: 0.85; color: #ffffff !important; }
+
+    .nav-cta.disabled,
+    .nav-cta.disabled:hover {
+      background: #c5c8ce;
+      color: #6b7280 !important;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, rgba(69,12,157,0.05) 0%, rgba(13,155,150,0.06) 100%);
+      border-bottom: 1px solid rgba(69,12,157,0.1);
+      overflow: hidden;
+    }
+    .page-header-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(69,12,157,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(69,12,157,0.05) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .page-header-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; color: var(--muted); text-decoration: none;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.75rem; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+    .back-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .page-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .page-title { font-family: 'Lora', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; max-width: 22ch; }
+    .page-title em { font-style: italic; color: var(--accent); }
+    .page-subtitle { font-size: 1rem; color: var(--muted); max-width: 54ch; line-height: 1.7; }
+    .page-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+    .page-tag { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 2px; background: var(--purple-dim); color: var(--purple); font-weight: 500; }
+
+    /* CS BODY */
+    .cs-body { max-width: 1200px; margin: 0 auto; padding: 4rem 4rem 6rem; position: relative; z-index: 1; }
+
+    /* METRICS */
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 3rem; }
+    .metric { background: var(--surface); padding: 2rem 1.75rem; }
+    .metric-val { font-family: 'Lora', serif; font-size: 2.75rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+    .metric-lbl { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; line-height: 1.5; }
+
+    /* SECTION */
+    .cs-section { margin-bottom: 3rem; }
+    .sec-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(13,155,150,0.2); }
+    .body-text { font-size: 0.95rem; line-height: 1.8; color: var(--text); }
+
+    /* CHALLENGE / SOLUTION CARDS */
+    .card-stack { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 0.5rem; }
+    .cs-card { background: var(--surface); padding: 1.4rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: background 0.2s; }
+    .cs-card:hover { background: var(--surface2); }
+    .cs-card-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .cs-card-icon svg { width: 15px; height: 15px; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .icon-warn { background: rgba(180,70,30,0.1); }
+    .icon-warn svg { stroke: #b4461e; }
+    .icon-ok { background: var(--accent-dim); }
+    .icon-ok svg { stroke: var(--accent); }
+    .cs-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+    .cs-card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* QUOTE */
+    .quote-block { border-left: 3px solid var(--accent); padding: 1.5rem 1.75rem; background: var(--surface); border-radius: 0 6px 6px 0; margin: 2.5rem 0; }
+    .quote-text { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 400; font-style: italic; line-height: 1.7; color: var(--text); margin-bottom: 0.75rem; }
+    .quote-attr { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* OUTCOMES */
+    .outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+    .outcome { background: var(--surface); padding: 1.5rem; transition: background 0.2s; }
+    .outcome:hover { background: var(--surface2); }
+    .outcome-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .outcome-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* CTA */
+    .cs-cta { background: linear-gradient(135deg, rgba(69,12,157,0.06) 0%, rgba(13,155,150,0.08) 100%); border: 1px solid rgba(69,12,157,0.12); border-radius: 8px; padding: 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; margin-top: 3rem; }
+    .cs-cta-title { font-family: 'Lora', serif; font-size: 1.3rem; font-weight: 400; color: var(--text); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .cs-cta-sub { font-size: 0.85rem; color: var(--muted); }
+    .btn-primary { background: var(--accent); color: #ffffff; border: none; padding: 0.85rem 2rem; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.2s, transform 0.2s; text-decoration: none; display: inline-block; white-space: nowrap; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .cs-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid rgba(13,155,150,0.15); padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .footer-logo { display: flex; align-items: center; gap: 0.5rem; }
+    .footer-logo-text { font-family: 'Lora', serif; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── MOBILE HAMBURGER ── */
+    .nav-toggle {
+      display: none;
+      background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 110;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    @media (max-width: 1024px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; top: 0; right: 0; width: 75vw; max-width: 320px; height: 100vh;
+        background: var(--surface); flex-direction: column; padding: 5rem 2rem 2rem; gap: 1.5rem;
+        border-left: 1px solid var(--border); box-shadow: -4px 0 24px rgba(8,21,50,0.1);
+        transform: translateX(100%); transition: transform 0.3s ease; z-index: 105;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 0.9rem; }
+      .nav-cta { text-align: center; }
+      .page-header { padding: 7rem 1.5rem 3rem; }
+      .cs-body { padding: 3rem 1.5rem 4rem; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric-val { font-size: 2rem; }
+      .outcomes { grid-template-columns: 1fr; }
+      .cs-cta { grid-template-columns: 1fr; text-align: center; padding: 2rem 1.5rem; }
+      .cs-cta .btn-primary { justify-self: center; }
+      .page-title { max-width: none; }
+      footer {
+        flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem;
+      }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="cat-mark.png" alt="" style="height: 42px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.3rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.72rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:3px;">Biostats from citation to submission</span>
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://blackcatstat.ai" class="nav-cta" target="_blank" rel="noopener">Try free</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <a href="case-studies.html" class="back-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Case Studies
+    </a>
+    <p class="page-eyebrow">BlackCat Bio — Case Study · Phase 3 / Rare Disease / Pulmonary</p>
+    <h1 class="page-title">Delivering a Phase 3 SAP in hours — under <em>continuous fire.</em></h1>
+    <p class="page-subtitle">A novel Pulmonary trial with no methodological precedent, cascading protocol revisions, and a last-minute interim analysis — finished within hours of protocol lock.</p>
+    <div class="page-tags">
+      <span class="page-tag">Phase 3</span>
+      <span class="page-tag">Rare Disease</span>
+      <span class="page-tag">Pulmonary</span>
+      <span class="page-tag">SAP Automation</span>
+      <span class="page-tag">Interim Analysis</span>
+      <span class="page-tag">FDA Regulatory Strategy</span>
+      <span class="page-tag">AI-Augmented Biostatistics</span>
+    </div>
+  </div>
+</div>
+
+<div class="cs-body">
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-val">~24h</div>
+      <div class="metric-lbl">Protocol change cycle throughout development</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">0</div>
+      <div class="metric-lbl">Direct precedents for the study design</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">Hours</div>
+      <div class="metric-lbl">Between final protocol lock and SAP delivery</div>
+    </div>
+  </div>
+
+  <div class="cs-section">
+    <p class="sec-label">Background</p>
+    <p class="body-text">A sponsor approached BlackCat Bio to develop the Statistical Analysis Plan for a Phase 3 pulmonary trial — simultaneously with the protocol, on a compressed timeline, with exacting FDA expectations. The indication was rare, the endpoint structure was novel, and the agency had already signaled specific statistical requirements with no established methodological roadmap to follow. Protocol and SAP had to be developed in lockstep, written concurrently from a moving target.</p>
+  </div>
+
+  <div class="cs-section">
+    <p class="sec-label">The challenges</p>
+    <div class="card-stack">
+      <div class="cs-card">
+        <div class="cs-card-icon icon-warn">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">No precedent, high FDA scrutiny</p>
+          <p class="cs-card-desc">FDA had specific statistical expectations but no analogous approved programs to cite. Every methodological decision required justification from first principles or adjacent evidence.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-warn">
+          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Secondary objectives in flux every 24 hours</p>
+          <p class="cs-card-desc">Protocol decisions on secondary endpoints changed on a near-daily basis. Each change threatened SAP consistency — a misalignment caught only at final review could have forced a complete SAP rewrite.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-warn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Interim analysis added at the final hour</p>
+          <p class="cs-card-desc">An interim analysis with O'Brien-Fleming boundaries and associated operational, regulatory, and multiplicity implications was introduced late — requiring rapid design, documentation, and integration into an already-complex SAP architecture.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-warn">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Protocol and SAP written simultaneously</p>
+          <p class="cs-card-desc">There was no completed protocol to write from. The SAP had to track a living document while building out the statistical framework independently — requiring continuous cross-referencing to ensure alignment throughout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <div class="cs-section">
+    <p class="sec-label">How BlackCat Bio's AI agents made the difference</p>
+    <div class="card-stack">
+      <div class="cs-card">
+        <div class="cs-card-icon icon-ok">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Precedent discovery across indication-adjacent areas</p>
+          <p class="cs-card-desc">BlackCat Bio's therapeutic-area AI agents scanned FDA guidance documents, Complete Response Letters, and approved SAPs from analogous indications — surfacing methodological justifications that human literature review would have taken days to assemble, if it found them at all.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-ok">
+          <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Real-time protocol-to-SAP consistency tracking</p>
+          <p class="cs-card-desc">As protocol sections changed, BlackCat Bio's workflow flagged downstream SAP sections requiring update — keeping statistical language, estimands, and analysis populations synchronized with the evolving protocol without manual reconciliation.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-ok">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Rapid interim analysis integration</p>
+          <p class="cs-card-desc">When the interim analysis requirement emerged late, AI-assisted synthesis of precedent designs and boundary methodologies produced a defensible, fully integrated interim analysis framework — without extending the delivery timeline.</p>
+        </div>
+      </div>
+      <div class="cs-card">
+        <div class="cs-card-icon icon-ok">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 12 18 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>
+        </div>
+        <div>
+          <p class="cs-card-title">Regulatory language calibrated to FDA expectations</p>
+          <p class="cs-card-desc">AI agents trained on regulatory biostatistics drafted and refined statistical language to meet FDA standards for the specific indication area — ensuring precision and internal consistency from the first draft rather than through iterative manual review cycles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-text">"There was no playbook for this study. Our AI agents found the adjacent evidence, built the justification, and kept the SAP synchronized with a protocol that was changing underneath us — every single day."</p>
+    <p class="quote-attr">BlackCat Bio statistical team</p>
+  </div>
+
+  <div class="cs-section">
+    <p class="sec-label">Outcomes</p>
+    <div class="outcomes">
+      <div class="outcome">
+        <p class="outcome-title">Final SAP delivered within hours of protocol lock</p>
+        <p class="outcome-desc">No lag between protocol finalization and SAP delivery — ready for submission without delay.</p>
+      </div>
+      <div class="outcome">
+        <p class="outcome-title">Zero consistency gaps at final review</p>
+        <p class="outcome-desc">Protocol and SAP were fully aligned at lock despite ~24-hour revision cycles throughout development.</p>
+      </div>
+      <div class="outcome">
+        <p class="outcome-title">Methodologically defensible without direct precedent</p>
+        <p class="outcome-desc">Every statistical decision was grounded in relevant guidance and adjacent approvals — documented and traceable.</p>
+      </div>
+      <div class="outcome">
+        <p class="outcome-title">Interim analysis integrated at the last minute</p>
+        <p class="outcome-desc">O'Brien-Fleming design, operational procedures, and multiplicity adjustments incorporated on a compressed timeline without rework.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <div class="cs-section">
+    <p class="sec-label">Why it matters</p>
+    <p class="body-text">Phase 3 SAP development is rarely linear. Protocol changes, late FDA feedback, and novel endpoints create conditions where traditional consulting workflows — built around sequential drafting and manual cross-referencing — break down. BlackCat Bio's AI-augmented approach is designed for exactly this environment: high uncertainty, tight timelines, and unforgiving regulatory standards. This engagement demonstrates what becomes possible when therapeutic-area intelligence and real-time consistency checking are built into the statistical workflow from day one.</p>
+  </div>
+
+  <div class="cs-cta">
+    <div>
+      <p class="cs-cta-title">Working against the clock on a complex SAP?</p>
+      <p class="cs-cta-sub">Bring us your protocol — novel endpoints, moving targets, and all. We'll show you what's possible.</p>
+    </div>
+    <a href="contact.html" class="btn-primary">Work with our team</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="cat-mark.png" alt="" style="height: 34px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.05rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.62rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:2px;">Biostats from citation to submission</span>
+    </span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="mailto:barbara@blackcatbio.ai">Contact</a></li>
+    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2026 BlackCat Bio, Inc.</div>
+</footer>
+
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>

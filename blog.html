@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles | BlackCat Bio</title>
+  <link rel="icon" type="image/png" href="blackcatlogo_no_bg.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BlackCat Bio" />
+  <meta property="og:title" content="Articles | BlackCat Bio" />
+  <meta property="og:url" content="https://blackcatbio.ai/blog.html" />
+  <meta property="og:image" content="https://blackcatbio.ai/og-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="BlackCat Bio logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Articles | BlackCat Bio" />
+  <meta name="twitter:image" content="https://blackcatbio.ai/og-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface2: #eaf2f1;
+      --border: rgba(8, 21, 50, 0.1);
+      --accent: #0d9b96;
+      --accent-dim: rgba(13, 155, 150, 0.1);
+      --accent-glow: rgba(13, 155, 150, 0.2);
+      --purple: #450c9d;
+      --purple-dim: rgba(69, 12, 157, 0.08);
+      --light-blue: #d1e1e0;
+      --text: #081532;
+      --muted: #6c6c6c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .nav-logo-text {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #081532;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--text); font-weight: 500; }
+    .nav-cta {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 3px;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #ffffff !important; }
+
+    .nav-cta.disabled,
+    .nav-cta.disabled:hover {
+      background: #c5c8ce;
+      color: #6b7280 !important;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 110;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, rgba(69,12,157,0.04) 0%, rgba(13,155,150,0.08) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .page-header-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+    .page-header-inner {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+    .page-header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+    .page-header p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 55ch;
+    }
+
+    /* ── BLOG GRID ── */
+    .blog-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 4rem 5rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px -16px rgba(8, 21, 50, 0.12);
+      border-color: var(--accent-glow);
+    }
+    .blog-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .blog-card:hover::before { opacity: 1; }
+
+    .blog-card-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .blog-card-type.purple { color: var(--purple); }
+
+    .blog-card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      min-height: 3.64rem; /* reserve 2 lines so descriptions align across the row */
+    }
+
+    .blog-card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      max-width: 65ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .blog-card-arrow {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-top: auto; /* pin to bottom so it aligns across cards */
+    }
+    .blog-card-arrow span {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .blog-card:hover .blog-card-arrow span { transform: translateX(4px); }
+
+    .page-spacer {
+      flex: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid rgba(13,155,150,0.15);
+      padding: 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-text {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      color: #081532;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(122, 139, 160, 0.5);
+      flex-shrink: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        height: 100vh;
+        width: 280px;
+        flex-direction: column;
+        background: var(--surface);
+        padding: 5rem 2rem 2rem;
+        gap: 1.5rem;
+        transform: translateX(100%);
+        transition: transform 0.3s;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+        z-index: 105;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .page-header { padding: 6rem 1.5rem 2.5rem; }
+      .blog-content { padding: 2rem 1.5rem 3rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-card { padding: 1.75rem; }
+      .blog-card-title { font-size: 1.2rem; min-height: 0; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="cat-mark.png" alt="" style="height: 42px; width: auto;">
+    <span style="display:flex; flex-direction:column; line-height:1.02;">
+      <span style="font-family:'Lora',serif; font-weight:700; font-size:1.3rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span>
+      <span style="font-family:'Lora',serif; font-weight:500; font-size:0.72rem; color:#6c6c6c; letter-spacing:0.02em; margin-top:3px;">Biostats from citation to submission</span>
+    </span>
+  </a>
+  <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html" class="active">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://blackcatstat.ai" class="nav-cta" target="_blank" rel="noopener">Try free</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-header-inner">
+    <h1>Articles</h1>
+    <p>Deep dives and perspectives from the BlackCat Bio team.</p>
+  </div>
+</div>
+
+<!-- BLOG LISTING -->
+<div class="blog-content">
+  <div class="blog-grid">
+
+    <a href="statistician-integrity.html" class="blog-card">
+      <div class="blog-card-type purple">Opinion · Research Integrity</div>
+      <div class="blog-card-title">The last line of defense</div>
+      <div class="blog-card-desc">On the FDA's move to withdraw a drug approval after Phase 3 data were re-adjudicated post-unblinding — and why the statistician is often the last line of defense between commercial pressure and the integrity of the data.</div>
+      <div class="blog-card-arrow">Read article <span>&rarr;</span></div>
+    </a>
+
+    <a href="e9r1-estimands.html" class="blog-card">
+      <div class="blog-card-type purple">Explainer · Estimands · ICH E9(R1)</div>
+      <div class="blog-card-title">A plain-language rewrite of ICH E9(R1)</div>
+      <div class="blog-card-desc">Defining the effect you actually want to measure. Estimands, intercurrent events, and the five strategies for handling them in everyday language, with worked examples and a figure for every strategy.</div>
+      <div class="blog-card-arrow">Read article <span>&rarr;</span></div>
+    </a>
+
+    <a href="fda-comment.html" class="blog-card">
+      <div class="blog-card-type">Deep Dive · Regulatory Biostatistics · AI in Clinical Trials</div>
+      <div class="blog-card-title">Our comment to the FDA on AI-assisted statistical review</div>
+      <div class="blog-card-desc">The FDA asked how AI should be used to optimize early-phase clinical trials. We proposed a focused use case: reviewing the statistics in Bayesian dose-escalation and dose-expansion protocols, with the human reviewer in charge of every call.</div>
+      <div class="blog-card-arrow">Read article <span>→</span></div>
+    </a>
+
+    <a href="sap-control-arms.html" class="blog-card">
+      <div class="blog-card-type">Deep Dive · Regulatory Biostatistics</div>
+      <div class="blog-card-title">SAPs for External & Augmented Control Arms</div>
+      <div class="blog-card-desc">How we write Statistical Analysis Plans for trials that borrow strength from data outside the randomized comparison, anchored in regulatory precedent and locked before any outcome data are examined.</div>
+      <div class="blog-card-arrow">Read article <span>→</span></div>
+    </a>
+
+  </div>
+</div>
+
+<div class="page-spacer"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="cat-mark.png" alt="" style="height: 32px; width: auto;"><span style="display:flex; flex-direction:column; line-height:1.02;"><span style="font-family:'Lora',serif; font-weight:700; font-size:1.05rem; color:#081532; letter-spacing:-0.01em;">BlackCat Bio</span><span style="font-family:'Lora',serif; font-weight:500; font-size:0.62rem; color:#6c6c6c; margin-top:2px;">Biostats from citation to submission</span></span></div>
+  <ul class="footer-links">
+    <li><a href="index.html#features">Platform</a></li>
+    <li><a href="case-studies.html">Case Studies</a></li>
+    <li><a href="blog.html">Articles</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="terms.html">Terms of Service</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="https://www.linkedin.com/company/blackcat-bio" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 BlackCat Bio, Inc.</div>
+</footer>
+
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
